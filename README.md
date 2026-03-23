@@ -37,18 +37,6 @@ Two interception layers handle the two indexer pathways:
 
 Three dedicated cron jobs in the `index_isolated` group handle mview updates, full reindex, and changelog cleanup.
 
-## Recommended
-
-Set `use_application_lock` in `app/etc/env.php` for crash recovery:
-
-```php
-'indexer' => [
-    'use_application_lock' => true
-]
-```
-
-Without this, if the cron process is killed mid-reindex, the indexer state can get stuck as WORKING until manually reset.
-
 ## Requirements
 
 - Magento 2.4.8 or later
