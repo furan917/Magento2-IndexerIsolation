@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="system">
+            <group id="indexer_isolation" translate="label comment" sortOrder="100"
+                   showInDefault="1" showInWebsite="0" showInStore="0">
+                <label>Indexer Isolation</label>
+                <comment><![CDATA[
+                    Isolate slow indexers into their own cron group (<code>index_isolated</code>)
+                    so they do not block other indexers.
+                    Recommended: set <code>'indexer' => ['use_application_lock' => true]</code>
+                    in <code>app/etc/env.php</code> for crash recovery.
+                ]]></comment>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Enable Indexer Isolation</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment><![CDATA[Selected indexers will run in the <code>index_isolated</code> cron group instead of the default <code>index</code> group.]]></comment>
+                </field>
+                <field id="indexer_ids" translate="label comment" type="multiselect" sortOrder="20"
+                       showInDefault="1" showInWebsite="0" showInStore="0">
+                    <label>Indexers to Isolate</label>
+                    <source_model>Furan\IndexerIsolation\Model\Config\Source\IsolatableIndexers</source_model>
+                    <can_be_empty>1</can_be_empty>
+                    <comment><![CDATA[Only indexers safe to isolate are shown (no shared index, no dependents).]]></comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

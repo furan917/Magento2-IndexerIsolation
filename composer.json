@@ -1,0 +1,28 @@
+{
+    "name": "furan/module-indexer-isolation",
+    "description": "Magento 2 module to isolate slow indexers into their own cron group",
+    "keywords": ["magento2", "indexer", "cron", "isolation", "performance"],
+    "type": "magento2-module",
+    "authors": [{
+        "name": "Francis Gallagher"
+    }],
+    "license": [
+        "MIT"
+    ],
+    "config": {
+        "sort-packages": true
+    },
+    "require": {
+        "magento/framework": ">=103.0",
+        "magento/module-indexer": ">=100.4",
+        "php": "^8.1"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Furan\\IndexerIsolation\\": ""
+        }
+    }
+}

@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
+    <group id="index_isolated">
+        <job name="furan_indexer_isolation_update_mview"
+             instance="Furan\IndexerIsolation\Cron\IsolatedUpdateMview"
+             method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+        <job name="furan_indexer_isolation_reindex_invalid"
+             instance="Furan\IndexerIsolation\Cron\IsolatedReindexAllInvalid"
+             method="execute">
+            <schedule>* * * * *</schedule>
+        </job>
+        <job name="furan_indexer_isolation_clear_changelog"
+             instance="Furan\IndexerIsolation\Cron\IsolatedClearChangelog"
+             method="execute">
+            <schedule>0 * * * *</schedule>
+        </job>
+    </group>
+</config>
